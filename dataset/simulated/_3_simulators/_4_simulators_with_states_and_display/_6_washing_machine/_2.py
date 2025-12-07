@@ -69,7 +69,17 @@ class Simulator(Appliance):
     def press_on_off_button(self):
         # This action toggles the power state of the appliance.
         self.feature.update_progress("press_on_off_button")
+        old_power_state = self.variable_on_off.get_current_value()
         self.execute_action_and_set_next("press_on_off_button")
+        new_power_state = self.variable_on_off.get_current_value()
+        
+        # When power turns OFF, reset settings to defaults
+        if old_power_state == "on" and new_power_state == "off":
+            self.variable_wash_time.set_current_value(0)
+            self.variable_rinse_times.set_current_value(0)
+            self.variable_spin_time.set_current_value(0)
+            self.variable_start_running.set_current_value("pause")
+            # Note: variable_washing_program, variable_load_size are NOT reset
 
     def press_program_button(self):
         # This action cycles through the washing programs.
@@ -100,3 +110,17 @@ class Simulator(Appliance):
         # This action toggles the start/pause state of the appliance.
         self.feature.update_progress("press_start_pause_button")
         self.execute_action_and_set_next("press_start_pause_button")
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check power status - most buttons only work when power is ON
+        if self.variable_on_off.get_current_value() == "off" and action_name != "press_on_off_button":
+            self.display = "power is off"
+            return self.display
+        
+        # Check if washing is running - most buttons cannot be changed when start_running is "start"
+        if self.variable_start_running.get_current_value() == "start" and action_name not in ["press_start_pause_button", "press_on_off_button"]:
+            self.display = "washing is running"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)

@@ -49,7 +49,16 @@ class Simulator(Appliance):
     def press_on_off_button(self):
         # This action toggles the power state of the appliance.
         self.feature.update_progress("press_on_off_button")
-        self.variable_power_on_off.set_current_value("on" if self.variable_power_on_off.get_current_value() == "off" else "off")
+        old_power_state = self.variable_power_on_off.get_current_value()
+        new_power_state = "on" if old_power_state == "off" else "off"
+        self.variable_power_on_off.set_current_value(new_power_state)
+        
+        # When power turns OFF, reset all settings to defaults
+        if old_power_state == "on" and new_power_state == "off":
+            self.variable_cool_mode_temperature.set_current_value(0)
+            self.variable_timer.set_current_value(0)
+            self.variable_fan_speed.set_current_value("HIGH")
+            self.variable_operating_mode.set_current_value("COOL")
 
     def press_increase_temp_setting_button(self):
         # This action increases the temperature setting in Cool Mode.
@@ -85,3 +94,12 @@ class Simulator(Appliance):
         current_feature = self.feature.current_value[0]
         if current_feature == "adjust_timer":
             self.execute_action_and_set_next("press_timer_button")
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check power status - most buttons only work when power is ON
+        if self.variable_power_on_off.get_current_value() == "off" and action_name != "press_on_off_button":
+            self.display = "power is off"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)

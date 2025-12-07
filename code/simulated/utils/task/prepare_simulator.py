@@ -10,20 +10,23 @@ def load_generated_code(generated_files, setting = "agnostic"):
         code_content = code_content.replace("goal_state = ExtendedSimulator()", "goal_state = copy.deepcopy(ExtendedSimulator())")
     elif setting == "specific":
         code_content = code_content.replace("goal_state = Simulator()", "goal_state = copy.deepcopy(Simulator())")
+    # Load template code from temp_imports.py if it exists, otherwise use empty string
+    template_code = ""
+    if os.path.exists("temp_imports.py"):
+        template_code = load_string_from_file("temp_imports.py") + "\n"
     import_statements = """
     import sys 
     import copy
-    sys.path.append("/data/home/jian/TextToActions/code")
-    from simulated.paper_exp.real_world.temp_imports import *
     """
     import_statements = textwrap.dedent(import_statements)
-    generated_appliance_code = import_statements + "\n" + code_content
+    generated_appliance_code = import_statements + "\n" + template_code + code_content
     
     return generated_appliance_code
 
 def prepare_oracle_simulator(template_code_filepaths, oracle_appliance_code_filepath):
     template_code = load_string_from_files(template_code_filepaths)
-    with open("temp_imports.py", 'w') as f:
+    temp_imports_path = os.path.abspath("temp_imports.py")
+    with open(temp_imports_path, 'w') as f:
         f.write(template_code)
     with open(oracle_appliance_code_filepath, 'r') as f:
         appliance_code = f.read()
@@ -32,11 +35,9 @@ def prepare_oracle_simulator(template_code_filepaths, oracle_appliance_code_file
         import_statements = """
         import sys 
         import copy
-        sys.path.append("/data/home/jian/TextToActions/code")
-        from simulated.paper_exp.baselines_v1.temp_imports import *
         """
         import_statements = textwrap.dedent(import_statements)
-        oracle_appliance_code = import_statements + "\n" + appliance_code
+        oracle_appliance_code = import_statements + "\n" + template_code + "\n" + appliance_code
         f.write(oracle_appliance_code)
     return oracle_appliance_code
 

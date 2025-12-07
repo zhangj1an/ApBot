@@ -52,8 +52,17 @@ class Simulator(Appliance):
     def press_power_button(self):
         # Update feature and set variable based on input string
         self.feature.update_progress("press_power_button")
+        old_power_state = self.variable_power_on_off.get_current_value()
         # Set the power variable to the next value in its range
         self.execute_action_and_set_next("press_power_button")
+        new_power_state = self.variable_power_on_off.get_current_value()
+        
+        # When power turns OFF, reset all settings to defaults
+        if old_power_state == "on" and new_power_state == "off":
+            self.variable_timer.set_current_value("0")
+            self.variable_fan_speed.set_current_value("low")
+            self.variable_ion_generator.set_current_value("off")
+            self.variable_sleep_mode.set_current_value("off")
 
     def press_speed_button(self):
         # Update feature and set variable based on input string
@@ -78,3 +87,12 @@ class Simulator(Appliance):
         self.feature.update_progress("press_sleep_button")
         # Set the sleep mode variable to the next value in its range
         self.execute_action_and_set_next("press_sleep_button")
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check power status - most buttons only work when power is ON
+        if self.variable_power_on_off.get_current_value() == "off" and action_name != "press_power_button":
+            self.display = "power is off"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)

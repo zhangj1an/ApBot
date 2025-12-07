@@ -72,7 +72,15 @@ class Simulator(Appliance):
     def press_power_button(self):
         # Update feature progress and set power to "on" or "off"
         self.feature.update_progress("press_power_button")
-        self.variable_power_on_off.set_current_value("on" if self.variable_power_on_off.get_current_value() == "off" else "off")
+        old_power_state = self.variable_power_on_off.get_current_value()
+        self.variable_power_on_off.set_current_value("on" if old_power_state == "off" else "off")
+        new_power_state = self.variable_power_on_off.get_current_value()
+        
+        # When power turns OFF, reset settings to defaults
+        if old_power_state == "on" and new_power_state == "off":
+            self.variable_preset.set_current_value(0)
+            self.variable_start_running.set_current_value("off")
+            # Note: other variables are NOT reset
 
     def press_start_pause_button(self):
         # Update feature progress and set start to "on" or "off"
@@ -104,10 +112,19 @@ class Simulator(Appliance):
         self.variable_child_lock.set_current_value("on" if self.variable_child_lock.get_current_value() == "off" else "off")
 
     def run_action(self, action_name, execution_times=1, **kwargs):
-        
         # Check if child lock is on, only allow power and unlock actions
         if self.variable_child_lock.get_current_value() == "on" and all(item not in action_name for item in ["press_power_button"]):
             self.display = "child lock: locked"
+            return self.display
+        
+        # Check power status - most buttons only work when power is ON
+        if self.variable_power_on_off.get_current_value() == "off" and action_name != "press_power_button":
+            self.display = "power is off"
+            return self.display
+        
+        # Check if washing is running - most buttons cannot be changed when start_running is "on"
+        if self.variable_start_running.get_current_value() == "on" and action_name not in ["press_start_pause_button", "press_power_button"]:
+            self.display = "washing is running"
             return self.display
 
         # Execute the action

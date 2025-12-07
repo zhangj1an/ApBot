@@ -91,7 +91,20 @@ class Simulator(Appliance):
     def press_power_button(self):
         # Update feature and set variable to "on" or "off"
         self.feature.update_progress("press_power_button")
-        self.variable_power_on_off.set_current_value("on" if self.variable_power_on_off.get_current_value() == "off" else "off")
+        old_power_state = self.variable_power_on_off.get_current_value()
+        new_power_state = "on" if old_power_state == "off" else "off"
+        self.variable_power_on_off.set_current_value(new_power_state)
+        
+        # When power turns OFF, reset all settings to defaults
+        if old_power_state == "on" and new_power_state == "off":
+            self.variable_humidity.set_current_value(0)
+            self.variable_timer.set_current_value(0)
+            self.variable_mode.set_current_value("auto dehumidification")
+            self.variable_sleep.set_current_value("off")
+            self.variable_anion.set_current_value("off")
+            self.variable_swing.set_current_value("off")
+            self.variable_internal_drying.set_current_value("off")
+            # Note: variable_temperature_unit and variable_child_lock are NOT reset
 
     def press_mode_button(self):
         # Update feature and cycle through modes
@@ -146,6 +159,12 @@ class Simulator(Appliance):
         # Check child lock status
         if self.variable_child_lock.get_current_value() == "locked" and action_name not in ["press_power_button", "press_and_hold_mode_button"]:
             self.display = "child lock: locked"
+            return self.display
+        
+        # Check power status - most buttons only work when power is ON
+        # Power button and child lock (via mode button) can work when power is off
+        if self.variable_power_on_off.get_current_value() == "off" and action_name not in ["press_power_button", "press_and_hold_mode_button"]:
+            self.display = "power is off"
             return self.display
 
         # Execute the action

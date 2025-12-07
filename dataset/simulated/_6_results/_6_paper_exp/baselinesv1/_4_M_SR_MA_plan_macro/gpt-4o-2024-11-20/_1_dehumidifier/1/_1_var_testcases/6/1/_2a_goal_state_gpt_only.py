@@ -1,0 +1,5 @@
+goal_state = ExtendedSimulator()
+# variable_power_on_off
+goal_state.variable_power_on_off.set_current_value("on")
+# variable_timer
+goal_state.variable_timer.set_current_value(8) # each number represents an hour.

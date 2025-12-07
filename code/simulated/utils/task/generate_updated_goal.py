@@ -53,16 +53,43 @@ def generate_updated_goal(gpt_model_type,updated_simulator_entire_environment_fi
     
     if verbose:
         print(f"Prompt: {prompt}")
+    # Extract the original goal value before removing the line
+    original_goal_value = None
+    pattern = rf'goal_state\.{re.escape(variable_name)}\.set_current_value\(["\']?([^"\']+)["\']?\)'
+    match = re.search(pattern, goal_state_code)
+    if match:
+        original_goal_value = match.group(1)
+        print(f"Preserving original goal value for {variable_name}: {original_goal_value}")
+    
     error_msg = ""
     for i in range(3):
         model = GPT4O()
-        updated_prompt = prompt + "\n" + error_msg
+        # If we have the original goal value, add instruction to preserve it
+        if original_goal_value:
+            preservation_note = f"\n\nIMPORTANT: The original goal value for {variable_name} was '{original_goal_value}'. You MUST use this exact same value '{original_goal_value}' in your updated goal statement. Do NOT change the goal value - only update the code format to match the calibrated variable definition."
+            updated_prompt = prompt + preservation_note + "\n" + error_msg
+        else:
+            updated_prompt = prompt + "\n" + error_msg
         response = model.chat_with_text(updated_prompt, temperature=1, top_p=1, gpt_model_type=gpt_model_type)
         
         response = extract_python_code(response)
         try:
             print(f"Attempt to update goal: round {i + 1}")
             trimmed_goal_state_code = remove_lines_containing_phrase(goal_state_code, f"goal_state.{variable_name}")
+            
+            # Verify that the response preserves the original goal value if we had one
+            if original_goal_value:
+                response_value_match = re.search(pattern, response)
+                if response_value_match:
+                    response_value = response_value_match.group(1)
+                    if response_value.upper() != original_goal_value.upper():
+                        print(f"Warning: GPT changed goal value from '{original_goal_value}' to '{response_value}'. Correcting to preserve original value.")
+                        # Replace the value in response with the original value
+                        response = re.sub(
+                            rf'(goal_state\.{re.escape(variable_name)}\.set_current_value\(["\']?)[^"\']+(["\']?\))',
+                            rf'\1{original_goal_value}\2',
+                            response
+                        )
             all_code = updated_simulator_entire_environment_code + "\n" + trimmed_goal_state_code + "\n" + response
 
             with open("test.py", "w") as f:

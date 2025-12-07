@@ -93,16 +93,32 @@ class Simulator(Appliance):
         self.feature.update_progress("press_start_stop_button")
         current_feature = self.feature.current_value[0]
         if current_feature == "start_stop_operation":
-            self.variable_start_running.set_current_value("on" if self.variable_start_running.get_current_value() == "off" else "off")
+            old_running_state = self.variable_start_running.get_current_value()
+            self.variable_start_running.set_current_value("on" if old_running_state == "off" else "off")
+            new_running_state = self.variable_start_running.get_current_value()
+            # When program is stopped (turns from "on" to "off"), reset delay timer
+            if old_running_state == "on" and new_running_state == "off":
+                self.variable_delay_timer.set_current_value(0)
+                # Note: other variables are NOT reset (they persist)
 
     def press_and_hold_start_stop_button(self, duration=2):
         # Update feature progress and stop the operation if held for 2 seconds
         self.feature.update_progress("press_and_hold_start_stop_button")
         current_feature = self.feature.current_value[0]
         if current_feature == "start_stop_operation" and duration >= 2:
+            old_running_state = self.variable_start_running.get_current_value()
             self.variable_start_running.set_current_value("off")
+            # When program is stopped, reset delay timer
+            if old_running_state == "on":
+                self.variable_delay_timer.set_current_value(0)
+                # Note: other variables are NOT reset (they persist)
 
     def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check if program is running - most buttons cannot be changed when start_running is "on"
+        if self.variable_start_running.get_current_value() == "on" and action_name not in ["press_start_stop_button", "press_and_hold_start_stop_button"]:
+            self.display = "program is running"
+            return self.display
+        
         # Execute the action and update the display
         action = getattr(self, action_name, None)
         if callable(action):

@@ -44,7 +44,15 @@ class Simulator(Appliance):
     def press_power_button(self):
         # Update feature progress and set power variable to next value
         self.feature.update_progress("press_power_button")
+        old_power_state = self.variable_power_on_off.get_current_value()
         self.execute_action_and_set_next("press_power_button")
+        new_power_state = self.variable_power_on_off.get_current_value()
+        
+        # When power turns OFF, reset all settings to defaults
+        if old_power_state == "on" and new_power_state == "off":
+            self.variable_timer.set_current_value("0")
+            self.variable_microbe_shield_night_mode.set_current_value("off")
+            self.variable_fan_speed.set_current_value("low")
 
     def press_microbe_shield_night_mode_button(self):
         # Update feature progress and set microbe shield/night mode variable to next value
@@ -60,3 +68,12 @@ class Simulator(Appliance):
         # Update feature progress and set timer variable to next value
         self.feature.update_progress("press_timer_button")
         self.execute_action_and_set_next("press_timer_button")
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check power status - most buttons only work when power is ON
+        if self.variable_power_on_off.get_current_value() == "off" and action_name != "press_power_button":
+            self.display = "power is off"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)

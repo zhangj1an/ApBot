@@ -149,6 +149,31 @@ def check_variable_format_exists(code, combinations):
 
     return True, ""
 
+def check_python_syntax(generated_code, given_code="", action_list_string=""):
+    """
+    Check if the generated code has valid Python syntax.
+    Returns: (is_valid, error_message)
+    """
+    try:
+        # Check syntax of generated code alone
+        ast.parse(generated_code)
+        
+        # Also check syntax of combined code if given_code is provided
+        if given_code:
+            combined_code = given_code + "\n" + generated_code
+            ast.parse(combined_code)
+        
+        return True, ""
+    except SyntaxError as e:
+        error_msg = f"Syntax error at line {e.lineno}: {e.msg}"
+        if e.text:
+            error_msg += f"\n{e.text}"
+            if e.offset:
+                error_msg += " " * (e.offset - 1) + "^"
+        return False, error_msg
+    except Exception as e:
+        return False, f"Error checking syntax: {str(e)}"
+
 def check_simulator_validity_of_meta_actions(generated_code, given_code, action_list, simulator_type = "Simulator"):
     # if the action list has not meta actions, the simulator should not have meta actions. 
 
@@ -261,15 +286,17 @@ def check_input_string_compatibility(generated_code, given_code, action_list_str
     except Exception as e:
         return False, f"Error during execution: {str(e)}"
      
-def define_world_model(gpt_model_type,proposed_actions_filepath, proposed_variables_filepath, proposed_feature_list_filepath, user_manual_filepath, define_world_model_task_prompt_filepath, saved_world_model_filepath, template_variable_filepath, template_feature_filepath, template_action_filepath, command_string, use_history = True):
+def define_world_model(gpt_model_type,proposed_actions_filepath, proposed_variables_filepath, proposed_feature_list_filepath, user_manual_filepath, define_world_model_task_prompt_filepath, saved_world_model_filepath, template_variable_filepath, template_feature_filepath, template_action_filepath, command_string, use_history = True, verbose = False):
     
     # if no feature list, directly return 
     if not os.path.isfile(proposed_feature_list_filepath):
-        print("Feature cannot be modelled")
+        if verbose:
+            print("Feature cannot be modelled")
         return 
 
     if use_history and os.path.exists(saved_world_model_filepath):
-        print(f"World model already exists at {saved_world_model_filepath}. Skipping...")
+        if verbose:
+            print(f"World model already exists at {saved_world_model_filepath}. Skipping...")
         return 
     
     prompt = ""

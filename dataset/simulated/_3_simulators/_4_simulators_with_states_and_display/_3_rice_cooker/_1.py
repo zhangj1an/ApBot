@@ -120,7 +120,18 @@ class Simulator(Appliance):
         # Update feature progress and toggle keep warm/cancel state
         self.feature.update_progress("press_keep_warm_cancel_button")
         current_variable = self.get_current_variable("press_keep_warm_cancel_button")
+        old_cancel_state = self.variable_keep_warm_cancel.get_current_value()
         self.assign_variable_to_next(current_variable)
+        new_cancel_state = self.variable_keep_warm_cancel.get_current_value()
+        
+        # When cancel is activated (turned on), reset settings to defaults
+        if old_cancel_state == "off" and new_cancel_state == "on":
+            self.variable_cooking_time_hour.set_current_value(0)
+            self.variable_cooking_time_minute.set_current_value(0)
+            self.variable_preset_timer_hour.set_current_value(0)
+            self.variable_preset_timer_minute.set_current_value(0)
+            self.variable_start_running.set_current_value("off")
+            # Note: variable_menu_index is NOT reset (menu selection persists)
 
     def press_white_button(self):
         # Update feature progress and set menu index to "White rice"
@@ -128,3 +139,12 @@ class Simulator(Appliance):
         current_feature = self.feature.current_value[0]
         if current_feature == "cooking":
             self.variable_menu_index.set_current_value("White rice")
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check if cooking is running - most buttons cannot be changed when start_running is "on"
+        if self.variable_start_running.get_current_value() == "on" and action_name != "press_keep_warm_cancel_button":
+            self.display = "cooking is running"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)

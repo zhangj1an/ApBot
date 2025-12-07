@@ -1,0 +1,459 @@
+variable list files available
+Feature list already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/1/_0_reasoning/_3_proposed_feature_list.py
+World model already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/1/_0_reasoning/_4_proposed_world_model.py. Skipping...
+variable list files available
+Feature list already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/2/_0_reasoning/_3_proposed_feature_list.py
+World model already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/2/_0_reasoning/_4_proposed_world_model.py. Skipping...
+variable list files available
+Feature list already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/3/_0_reasoning/_3_proposed_feature_list.py
+World model already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/3/_0_reasoning/_4_proposed_world_model.py. Skipping...
+variable list files available
+Feature list already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/4/_0_reasoning/_3_proposed_feature_list.py
+World model already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/4/_0_reasoning/_4_proposed_world_model.py. Skipping...
+variable list files available
+Feature list already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/5/_0_reasoning/_3_proposed_feature_list.py
+World model already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_5_bread_maker/5/_0_reasoning/_4_proposed_world_model.py. Skipping...
+variable list files available
+Feature list already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_1_dehumidifier/1/_0_reasoning/_3_proposed_feature_list.py
+World model already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_1_dehumidifier/1/_0_reasoning/_4_proposed_world_model.py. Skipping...
+variable list files available
+Feature list already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_1_dehumidifier/2/_0_reasoning/_3_proposed_feature_list.py
+World model already exists at /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_1_dehumidifier/2/_0_reasoning/_4_proposed_world_model.py. Skipping...
+processing:  _1_dehumidifier 2 var 2
+processing:  _1_dehumidifier 2 2
+trial:  1
+attempt:  0
+generated goal state code (without feature_sequence):  goal_state = ExtendedSimulator()
+# variable_power_on_off
+goal_state.variable_power_on_off.set_current_value("on")
+# variable_timer_setting
+goal_state.variable_timer_setting.set_current_value(3) # each number represents an hour.
+Extracted changing_variables:  ['variable_power_on_off', 'variable_timer_setting']
+
+================================================================================
+FIND_FEATURES_FOR_VARIABLES: Testing which features can set each variable
+================================================================================
+
+--- Testing variable: variable_power_on_off (goal value: on) ---
+  Initial value: off
+
+  Testing feature: power_on_off
+    Actions: ['press_on_off_button']
+    Running A* planning...
+    ✓ A* planning returned 1 actions: ['press_on_off_button']
+    Executing planning result...
+      Step 1: press_on_off_button x1
+        → variable_power_on_off = on
+        ✓ GOAL REACHED!
+    ✓✓✓ SUCCESS: Feature power_on_off CAN set variable_power_on_off to on
+
+  >>> Feature power_on_off ADDED to variable_to_features[variable_power_on_off]
+
+--- Testing variable: variable_timer_setting (goal value: 3) ---
+  Initial value: 1
+
+  Testing feature: set_timer
+    Actions: ['press_timer_button']
+    Running A* planning...
+    ✓ A* planning returned 2 actions: ['press_timer_button', 'press_timer_button']
+    Executing planning result...
+      Step 1: press_timer_button x1
+        → variable_timer_setting = 2
+      Step 2: press_timer_button x1
+        → variable_timer_setting = 3
+        ✓ GOAL REACHED!
+    ✓✓✓ SUCCESS: Feature set_timer CAN set variable_timer_setting to 3
+
+  >>> Feature set_timer ADDED to variable_to_features[variable_timer_setting]
+
+================================================================================
+FINAL variable_to_features mapping:
+  variable_power_on_off: ['power_on_off']
+  variable_timer_setting: ['set_timer']
+================================================================================
+
+Saved GPT-generated goal state to: /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_1_dehumidifier/2/_1_var_testcases/2/1/_2a_goal_state_gpt_only.py
+Saved features set to: /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_1_dehumidifier/2/_1_var_testcases/2/1/_2b_features_set.py
+Features that can adjust goal variables: ['power_on_off', 'set_timer']
+Variables to adjust: ['variable_power_on_off', 'variable_timer_setting']
+================================================================================
+STAGE 1: BUILDING INITIAL STATE GRAPH FROM EXISTING KNOWLEDGE
+================================================================================
+check state....
+Feedback Variable: 
+
+ variable_power_on_off: off 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the variable 'variable_power_on_off', which matches the goal variable, but the feedback value 'off' does not match the goal value 'on'."
+goal_reached = False 
+
+
+check state....
+Feedback Variable: 
+
+ variable_timer_setting: 1 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the correct variable 'variable_timer_setting', but the value 1 does not match the goal value 3."
+goal_reached = False 
+
+
+Initial state: (0, 0) (state_id=0)
+
+Building initial transition table from feature definitions...
+  Assumption: Each feature sets only the variables it can set, others unchanged
+
+  variable_to_features mapping:
+    variable_power_on_off: ['power_on_off']
+    variable_timer_setting: ['set_timer']
+
+  Generated 4 possible states
+  Variables order: ['variable_power_on_off', 'variable_timer_setting']
+  State encoding: [variable_power_on_off variable_timer_setting]
+    State 0: (0, 0)
+    State 1: (0, 1)
+    State 2: (1, 0)
+    State 3: (1, 1)
+
+  ✓ Feature power_on_off sets variables: {'variable_power_on_off'}
+
+  ✓ Feature set_timer sets variables: {'variable_timer_setting'}
+
+  TRANSITION TABLE SUMMARY:
+  ======================================================================
+
+  Feature: power_on_off
+    Sets variables: {'variable_power_on_off'}
+    Number of transitions: 4
+      State 0 (0, 0) --[power_on_off]--> State 2 (1, 0)
+      State 1 (0, 1) --[power_on_off]--> State 3 (1, 1)
+      State 2 (1, 0) --[power_on_off]--> State 2 (1, 0)
+      State 3 (1, 1) --[power_on_off]--> State 3 (1, 1)
+
+  Feature: set_timer
+    Sets variables: {'variable_timer_setting'}
+    Number of transitions: 4
+      State 0 (0, 0) --[set_timer]--> State 1 (0, 1)
+      State 1 (0, 1) --[set_timer]--> State 1 (0, 1)
+      State 2 (1, 0) --[set_timer]--> State 3 (1, 1)
+      State 3 (1, 1) --[set_timer]--> State 3 (1, 1)
+  ======================================================================
+
+Built initial graph with 4 states and 8 transitions
+================================================================================
+STAGE 2: FINDING PLAN FROM INITIAL STATE GRAPH
+================================================================================
+Goal state (1, 1) found in initial graph (state_id=3)
+Running BFS to find path and set up parent chain...
+Found path to goal: ['power_on_off', 'set_timer']
+
+[Validation 1] Starting plan reconstruction for goal_sid=3...
+[Validation 1] Found plan: ['power_on_off', 'set_timer']
+  Validating plan by executing it...
+check state....
+Feedback Variable: 
+
+ variable_power_on_off: off 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the variable 'variable_power_on_off', which matches the goal variable. However, the feedback value 'off' does not match the goal value 'on'."
+goal_reached = False 
+
+
+check state....
+Feedback Variable: 
+
+ variable_timer_setting: 1 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the correct variable 'variable_timer_setting', but the value 1 does not match the goal value 3."
+goal_reached = False 
+
+
+check state....
+Feedback Variable: 
+
+ variable_power_on_off: on 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the correct variable 'variable_power_on_off', and the value 'on' matches the goal value 'on'."
+goal_reached = True 
+
+
+check state....
+Feedback Variable: 
+
+ variable_timer_setting: 1 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the correct variable 'variable_timer_setting', but the value 1 does not match the goal value 3."
+goal_reached = False 
+
+
+check state....
+Feedback Variable: 
+
+ variable_timer_setting: 1 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the correct variable 'variable_timer_setting', but the value 1 does not match the goal value 3."
+goal_reached = False 
+
+
+check state....
+Feedback Variable: 
+
+ variable_timer_setting: 3 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the correct variable 'variable_timer_setting', and the value 3 matches the goal value 3."
+goal_reached = True 
+
+
+  ✓ Plan validated successfully!
+
+================================================================================
+✓ FINAL PLAN FOUND: ['power_on_off', 'set_timer']
+  Total states: 4
+  Total transitions: 8
+================================================================================
+
+Saved plan to: /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_1_dehumidifier/2/_1_var_testcases/2/1/_2c_all_possible_sequences.py
+Saved feature sequence to: /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_1_dehumidifier/2/_1_var_testcases/2/1/_2d_feature_sequence.py
+Created goal state file for compatibility: /Users/zhangj1an/Desktop/ApBot/dataset/simulated/_6_results/_6_paper_exp/baselinesv1/_4_M_SR_MA_plan_macro/gpt-4o-2024-11-20/_1_dehumidifier/2/_1_var_testcases/2/1/_2_goal_state.py
+Generated goal state with feature_sequence: ['power_on_off', 'set_timer']
+setting agnostic
+initial appliance state:  variable_cool_mode_temperature: 0
+variable_fan_speed: HIGH
+variable_operating_mode: COOL
+variable_power_on_off: off
+variable_timer: 0
+
+current_state_simulator when it is just created: 
+
+ variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: off
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 1
+
+goal state:  variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 3
+Reset to initial state before executing feature sequence
+current feature:  power_on_off
+step_info:  {'step': 1, 'actions': ['press_on_off_button'], 'variable': 'variable_power_on_off'}
+executing action: ('press_on_off_button', 1)
+goal state string:  We want to have the variable: variable_power_on_off to have a value of on. 
+goal_state_simulator: variable_fan_speed: HIGH
+variable_mode: COOL
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 1
+current_state_simulator: variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 1
+variable_name: variable_power_on_off
+actions: ['press_on_off_button']
+astarsearch: <class 'AStarSearch'>
+planning_result:  []
+feedbacks:  ["applied action: ('press_on_off_button', 1), feedback: {'feature': ('turn_on_off', 1), 'variable_power_on_off': 'on'}"]
+check state....
+Feedback Variable: 
+
+ variable_power_on_off: on 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the correct variable 'variable_power_on_off', and the value 'on' matches the goal value 'on'."
+goal_reached = True 
+
+
+goal state reached: True
+current feature:  set_timer
+step_info:  {'step': 1, 'actions': ['press_timer_button'], 'variable': 'variable_timer_setting'}
+executing action: ('press_timer_button', 1)
+goal state string:  We want to have the variable: variable_timer_setting to have a value of 3. 
+goal_state_simulator: variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+current_state_simulator: variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 2
+variable_name: variable_timer_setting
+actions: ['press_timer_button']
+astarsearch: <class 'AStarSearch'>
+planning_result:  [('press_timer_button', 1)]
+feedbacks:  ["applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 1}", "applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 2}"]
+check state....
+Feedback Variable: 
+
+ variable_timer: 2 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the variable 'variable_timer', which is equivalent to the goal variable 'variable_timer_setting'. However, the feedback value 2 does not match the goal value 3."
+goal_reached = False 
+
+
+detecting mismatch!!
+Variable 'variable_timer_setting' changed: True (before: 2, after: 3)
+Feedback unrelated from reason: False, from simulator: False
+Feedback unrelated to goal variable: False
+setting agnostic
+currently, here are the past actions taken:  [('press_on_off_button', 1), ('press_timer_button', 1)]
+current_action: ('press_timer_button', 1)
+Attempting calibration (attempt 1/2)...
+debug record string: step: 0, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 1}
+step: 1, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 2}
+step: 2, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 3}
+step: 3, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 4}
+step: 4, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 5}
+step: 5, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 6}
+step: 6, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 7}
+step: 7, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 8}
+step: 8, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 9}
+step: 9, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 10}
+step: 10, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 11}
+step: 11, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 12}
+step: 12, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 13}
+step: 13, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 14}
+step: 14, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 15}
+step: 15, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 16}
+step: 16, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 17}
+step: 17, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 18}
+step: 18, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 19}
+step: 19, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 20}
+step: 20, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 21}
+step: 21, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 22}
+step: 22, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 23}
+step: 23, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 24}
+step: 24, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 0}
+step: 25, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 1}
+step: 26, applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 2}
+
+Attempt 1: Trying to analyse the past debug record.
+The effective action is press_timer_button. The first observed action is press_timer_button.
+Analysis results: The variable variable_timer_setting is ContinuousVariable with value ranges and step values to be [[0, 24, 1]]. The current value is 0.  
+Located Var Format
+Attempt 1: Trying to update variable definition.
+Updated Variable code: # The variable variable_timer_setting is ContinuousVariable with value ranges and step values to be [[0, 24, 1]]. The current value is 0.   
+
+variable_timer_setting = ContinuousVariable(value_ranges_steps=[(0, 24, 1)], current_value=0)
+Updated variable code saved to temp_generated_variable.py.
+Successfully updated the variable definition and saved to temp_generated_variable.py.
+generated_code filepaths:  ['temp_generated_variable.py', 'temp_generated_feature.py', 'temp_generated_world_model.py']
+Attempt 1: Trying to update world model code.
+checking input string compatibility
+check 1
+Execution successful, returning the code.
+Updated world model code saved to temp_generated_world_model.py.
+Calibration result: True
+Located Var Format
+Attempt to update goal: round 1
+Goal state updated successfully and saved to temp_goal.py.
+setting agnostic
+reverting to previous state!!!
+all past actions:  [('press_on_off_button', 1), ('press_timer_button', 1)]
+after apply action ('press_on_off_button', 1)
+, the state of the user manual simulator is: 
+ variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 0
+ ('power_on_off', 1)
+after apply action ('press_timer_button', 1)
+, the state of the user manual simulator is: 
+ variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 1
+ ('set_timer', 1)
+Warning: Could not reset variable to initial value after calibration: name 'DiscreteVariable' is not defined
+past actions:  [('press_on_off_button', 1), ('press_timer_button', 1)]
+#### after updating goal and var, reverting to previous state, 
+ appliance simulator: variable_cool_mode_temperature: 0
+variable_fan_speed: HIGH
+variable_operating_mode: COOL
+variable_power_on_off: on
+variable_timer: 1 
+ current state simulator: variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 1 
+ goal state simulator: variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 3
+goal state reached: False
+goal state string:  We want to have the variable: variable_timer_setting to have a value of 3. 
+goal_state_simulator: variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+current_state_simulator: variable_fan_speed: HIGH
+variable_mode: COOL
+variable_power_on_off: on
+variable_sleep_mode: off
+variable_temperature_setting: 18
+variable_timer_setting: 1
+variable_name: variable_timer_setting
+actions: ['press_timer_button']
+astarsearch: <class 'AStarSearch'>
+planning_result:  [('press_timer_button', 2)]
+feedbacks:  ["applied action: ('press_on_off_button', 1), feedback: {'feature': ('turn_on_off', 1), 'variable_power_on_off': 'on'}", "applied action: ('press_timer_button', 1), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 1}", "applied action: ('press_timer_button', 2), feedback: {'feature': ('adjust_timer', 1), 'variable_timer': 3}"]
+check state....
+Feedback Variable: 
+
+ variable_timer: 3 
+
+
+Comparison result: 
+
+ reason = "The feedback mentions the variable 'variable_timer', which matches the goal variable 'variable_timer_setting'. The feedback value 3 matches the goal value 3."
+goal_reached = True 
+
+
+goal state reached: True
+ground truth info {'command': 'Switch on the dehumidifier and set the programmable timer to 3 hours.', 'id': 2, 'important_target_states': {'variable_power_on_off': 'on', 'variable_timer': '3'}, 'optimal_step_size': 4, 'target_state': {'variable_cool_mode_temperature': '0', 'variable_fan_speed': 'HIGH', 'variable_operating_mode': 'COOL', 'variable_power_on_off': 'on', 'variable_timer': '3'}}
+robot's decision {'variable_cool_mode_temperature': 0, 'variable_fan_speed': 'HIGH', 'variable_operating_mode': 'COOL', 'variable_power_on_off': 'on', 'variable_timer': 3}

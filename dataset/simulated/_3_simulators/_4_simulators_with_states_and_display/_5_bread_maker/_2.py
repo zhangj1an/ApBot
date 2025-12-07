@@ -94,7 +94,22 @@ class Simulator(Appliance):
         self.feature.update_progress("press_start_stop_button")
         current_feature = self.feature.current_value[0]
         if current_feature == "start_stop":
-            if self.variable_start_running.get_current_value() == "off":
+            old_running_state = self.variable_start_running.get_current_value()
+            if old_running_state == "off":
                 self.variable_start_running.set_current_value("on")
             else:
                 self.variable_start_running.set_current_value("off")
+                new_running_state = self.variable_start_running.get_current_value()
+                # When program is stopped (turns from "on" to "off"), reset timer delay
+                if old_running_state == "on" and new_running_state == "off":
+                    self.variable_timer_delay.set_current_value(0)
+                    # Note: other variables are NOT reset (they persist)
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check if program is running - most buttons cannot be changed when start_running is "on"
+        if self.variable_start_running.get_current_value() == "on" and action_name != "press_start_stop_button":
+            self.display = "program is running"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)

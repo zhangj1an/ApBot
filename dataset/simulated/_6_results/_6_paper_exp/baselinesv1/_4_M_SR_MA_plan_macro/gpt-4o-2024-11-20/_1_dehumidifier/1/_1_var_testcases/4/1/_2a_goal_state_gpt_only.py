@@ -1,0 +1,5 @@
+goal_state = ExtendedSimulator()
+# variable_power_on_off
+goal_state.variable_power_on_off.set_current_value("on")
+# variable_anion_function
+goal_state.variable_anion_function.set_current_value("on")

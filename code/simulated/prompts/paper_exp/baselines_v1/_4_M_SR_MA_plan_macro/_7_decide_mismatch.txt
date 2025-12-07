@@ -1,0 +1,59 @@
+We have the following goals to achieve.
+
+yyyyy
+
+In particular, we want to achieve this goal string in our current step:
+
+wwwww
+
+The past feedbacks we received from the real world are as follows. The feedback format is variable name: variable value. You should compare the target variable value with the feedback value.
+
+Past Feedback:
+
+hhhhh  
+
+Comparison Rules:
+1. **Variable Name Matching**: You should first check if the variable names in the feedback and goal state refer to the same thing, even if they have slightly different names. Variable names that refer to the same concept should be considered equivalent. 
+   If the variable names refer to the same concept, then compare only the values (see examples below). If they refer to different concepts, return "False" with reason stating the feedback is unrelated to the goal variable.
+   
+   
+   Examples of MATCHING variable names (same concept):
+   - If the feedback shows `variable_power` and the goal state requires `variable_power_on_off`, they refer to the same concept (power state) → return "True" if values match.
+   - If the feedback shows `variable_start_pause` and the goal state requires `variable_start_running`, they refer to the same concept (start/pause state) → return "True" if values match.
+   - If the feedback shows `variable_menu` and the goal state requires `variable_operating_mode`, they refer to the same concept (menu/mode selection) → return "True" if values match.
+   
+   Examples of NON-MATCHING variable names (different concepts):
+   - If the feedback shows `variable_menu` and the goal state requires `variable_temperature`, they refer to different concepts (menu vs temperature) → return "False".
+   - If the feedback shows `variable_mode` and the goal state requires `variable_power`, they refer to different concepts (operating mode vs power state) → return "False".
+   - If the feedback shows `variable_temperature` and the goal state requires `variable_power`, they refer to different concepts (temperature vs power) → return "False".
+
+2. If the values contain numbers, and differ only in capitalization or textual formatting, consider them semantically the same and return "True". For example, "1 cup" and "1 serving" should be the same. 
+
+3. If any of the values contain both numbers and text, remove the text completely and compare only the numbers. For example, you should return "True" for "0g" and "0", "100cm" and "100", "1 cup" and "1". If both values represent time, you should compare them using the same time unit.
+
+4. If the goal string only contains strings but feedback contains numbers, then remove numbers from the feedback completely, and just compare the two strings. For example, you should return "True" if the goal state requires "menu: popcorn" and the feedback shows: "popcorn cooking time: 1 min", as both strings has keyword "popcorn".
+
+5. If in the variable range, there is an option that matches the goal value better than the feedback value, you should return "False". For example, If the goal is set the menu to "wash", and the options are ["wash", "wash, dry"], the observed feedback is "wash, dry", then the goal has not been reached yet. On the other hand, if in the variable range, there is no better option that matches the goal value better than the feedback value, return "True". For example, if the possible values include [0, 1, 1.5, 2], the goal value is 1.5, and the feedback is 1.5, then it is indeed the best possible option. However, if the feedback is 1, you should return "False".
+
+6. If the comination of variable name and variable value means the same thing, you should return "True". For example, suppose the goal is : variable_menu = "Popcorn", and the feedback is mode_popcorn = "on", both feedback means the program is at popcorn. So return "True".
+
+7. **IMPORTANT: If the feedback does not mention or provide any information about the goal variable at all, this indicates the action is not effective and the goal cannot be reached. In this case, you should return "False" and clearly state in the reason that the feedback is unrelated to the goal variable.** For example:
+   - If the goal is `variable_humidity_level = 50` but the feedback only shows `variable_power: off` with no mention of humidity, return "False" with reason stating the feedback is unrelated to the goal variable.
+   - If the goal is `variable_timer = 8` but the feedback only shows `variable_mode: auto` with no mention of timer, return "False" with reason stating the feedback is unrelated to the goal variable.
+
+Now compare the goal state and the given feedback. Firstly use the Python variable "reason" to check the pair matches using the rules listed above. If the pair matches, use the variable "goal_reached" to reply "True". Otherwise, reply "False". 
+
+**IMPORTANT**: When writing the reason string, use only regular quotes (single or double) and do NOT use backticks (`) inside the string literal. Backticks will cause syntax errors. Use regular quotes to quote variable names or values if needed.
+
+The format is:
+
+reason = "a string that explain your choice"
+goal_reached = True or False
+
+Example of CORRECT format:
+reason = "The feedback mentions the correct variable variable_humidity_level, but the value 40 does not match the goal value 50."
+goal_reached = False
+
+Example of INCORRECT format (DO NOT USE):
+reason = "The feedback mentions the correct variable `variable_humidity_level`, but the value `40` does not match the goal value `50`."
+goal_reached = False 

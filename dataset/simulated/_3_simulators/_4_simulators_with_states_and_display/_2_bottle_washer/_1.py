@@ -44,7 +44,15 @@ class Simulator(Appliance):
     def press_on_off_button(self):
         # This action toggles the on/off state of the appliance.
         self.feature.update_progress("press_on_off_button")
+        old_power_state = self.variable_on_off.get_current_value()
         self.execute_action_and_set_next("press_on_off_button")
+        new_power_state = self.variable_on_off.get_current_value()
+        
+        # When power turns OFF, reset all settings to defaults
+        if old_power_state == "on" and new_power_state == "off":
+            self.variable_drying_time.set_current_value("0")
+            self.variable_sterilization_cycle.set_current_value("0")
+            self.variable_drying_cycle.set_current_value("0")
 
     def press_automatic_sterilize_dry_button(self):
         # This action sets the drying time and starts the sterilization cycle.
@@ -65,3 +73,12 @@ class Simulator(Appliance):
         # This action sets the drying cycle time.
         self.feature.update_progress("press_dry_only_button")
         self.execute_action_and_set_next("press_dry_only_button")
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check power status - most buttons only work when power is ON
+        if self.variable_on_off.get_current_value() == "off" and action_name != "press_on_off_button":
+            self.display = "power is off"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)

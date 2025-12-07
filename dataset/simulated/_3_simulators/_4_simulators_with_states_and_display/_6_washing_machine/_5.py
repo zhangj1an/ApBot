@@ -84,7 +84,15 @@ class Simulator(Appliance):
     def press_on_off_button(self):
         # Toggle the on/off state of the appliance
         self.feature.update_progress("press_on_off_button")
+        old_power_state = self.variable_on_off.get_current_value()
         self.execute_action_and_set_next("press_on_off_button")
+        new_power_state = self.variable_on_off.get_current_value()
+        
+        # When power turns OFF, reset settings to defaults
+        if old_power_state == "on" and new_power_state == "off":
+            self.variable_time_manager.set_current_value(0)
+            self.variable_start_running.set_current_value("pause")
+            # Note: other variables are NOT reset
 
     def press_start_pause_button(self):
         # Toggle the start/pause state of the washing cycle
@@ -126,3 +134,22 @@ class Simulator(Appliance):
         self.feature.update_progress("press_and_hold_water_level_button_and_time_manager_button")
         if duration >= 3:
             self.execute_action_and_set_next("press_and_hold_water_level_button_and_time_manager_button")
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check child lock status
+        if self.variable_child_lock.get_current_value() == "locked" and action_name not in ["press_on_off_button", "press_and_hold_water_level_button_and_time_manager_button"]:
+            self.display = "child lock: locked"
+            return self.display
+        
+        # Check power status - most buttons only work when power is ON
+        if self.variable_on_off.get_current_value() == "off" and action_name not in ["press_on_off_button", "press_and_hold_water_level_button_and_time_manager_button"]:
+            self.display = "power is off"
+            return self.display
+        
+        # Check if washing is running - most buttons cannot be changed when start_running is "start"
+        if self.variable_start_running.get_current_value() == "start" and action_name not in ["press_start_pause_button", "press_on_off_button"]:
+            self.display = "washing is running"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)

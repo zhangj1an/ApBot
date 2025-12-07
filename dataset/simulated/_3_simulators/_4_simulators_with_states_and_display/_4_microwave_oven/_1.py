@@ -204,6 +204,13 @@ class Simulator(Appliance):
     def press_stop_cancel_button(self):
         # Update feature progress and stop/cancel operation
         self.feature.update_progress("press_stop_cancel_button")
+        # When stop/cancel is pressed, reset settings to defaults
+        self.variable_microwave_cooking_time.set_current_value("00:00:00")
+        self.variable_kitchen_timer.set_current_value("00:00:00")
+        self.variable_weight_defrost.set_current_value(0)
+        self.variable_time_defrost.set_current_value("00:00:00")
+        self.variable_start_running.set_current_value("off")
+        # Note: variable_clock, variable_microwave_power_level, preset settings, and variable_child_lock are NOT reset
 
     def press_and_hold_stop_cancel_button(self, duration=3):
         # Update feature progress and toggle child lock
@@ -274,6 +281,12 @@ class Simulator(Appliance):
         # Check child lock
         if self.variable_child_lock.get_current_value() == "locked" and action_name not in ["press_stop_cancel_button", "press_and_hold_stop_cancel_button"]:
             self.display = "child lock: locked"
+            return self.display
+        
+        # Check if cooking/timer is running - most buttons cannot be changed when start_running is "on"
+        # Stop/cancel and child lock buttons can still work
+        if self.variable_start_running.get_current_value() == "on" and action_name not in ["press_stop_cancel_button", "press_and_hold_stop_cancel_button"]:
+            self.display = "cooking is running"
             return self.display
 
         # Execute action

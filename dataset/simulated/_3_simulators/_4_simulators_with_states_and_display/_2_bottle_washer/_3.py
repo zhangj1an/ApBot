@@ -67,7 +67,15 @@ class Simulator(Appliance):
         current_feature = self.feature.current_value[0]
         if current_feature == "turn_on_off":
             if duration >= 3:
+                old_power_state = self.variable_power_on_off.get_current_value()
                 self.execute_action_and_set_next("press_and_hold_power_button")
+                new_power_state = self.variable_power_on_off.get_current_value()
+                
+                # When power turns OFF, reset all settings to defaults
+                if old_power_state == "on" and new_power_state == "off":
+                    self.variable_wash_mode.set_current_value("Wash & Dry")
+                    self.variable_sterilize_dry_mode.set_current_value("Sterilize & Dry")
+                    self.variable_start_running.set_current_value("off")
 
     def press_start_pause_button(self):
         # Update feature progress and set start/pause variable
@@ -75,3 +83,12 @@ class Simulator(Appliance):
         current_feature = self.feature.current_value[0]
         if current_feature == "start_pause":
             self.execute_action_and_set_next("press_start_pause_button")
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check power status - most buttons only work when power is ON
+        if self.variable_power_on_off.get_current_value() == "off" and action_name != "press_and_hold_power_button":
+            self.display = "power is off"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)

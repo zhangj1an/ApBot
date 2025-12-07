@@ -115,6 +115,13 @@ class Simulator(Appliance):
             current_value = self.variable_keep_warm.get_current_value()
             new_value = "off" if current_value == "on" else "on"
             self.variable_keep_warm.set_current_value(new_value)
+        
+        # When cancel button is pressed (regardless of feature), reset settings to defaults
+        # This allows canceling current operation
+        self.variable_preset_time.set_current_value("00:00:00")
+        self.variable_timer.set_current_value("00:00:00")
+        self.variable_start_running.set_current_value("off")
+        # Note: variable_cooking_program and variable_keep_warm are NOT reset (they persist)
 
     def press_slow_cook_stew_button(self):
         # Update feature progress and set cooking program to "slow_cook_stew"
@@ -163,4 +170,13 @@ class Simulator(Appliance):
         self.feature.update_progress("press_timer_button")
         current_feature = self.feature.current_value[0]
         self.execute_action_and_set_next("press_timer_button")
+    
+    def run_action(self, action_name, execution_times=1, **kwargs):
+        # Check if cooking is running - most buttons cannot be changed when start_running is "on"
+        if self.variable_start_running.get_current_value() == "on" and action_name != "press_cancel_button":
+            self.display = "cooking is running"
+            return self.display
+
+        # Execute the action
+        return super().run_action(action_name, execution_times, **kwargs)
         

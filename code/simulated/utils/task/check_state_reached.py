@@ -48,9 +48,22 @@ def check_state_reached(gpt_model_type,mismatch_prompt_filepath, model_code_file
             response = model.chat_with_text(mismatch_prompt, temperature=0.5, top_p=1, gpt_model_type = gpt_model_type)
             response = extract_python_code(response)
             
+            # Clean up the extracted code - remove any markdown formatting or extra whitespace
+            # Remove markdown code block markers if they weren't caught by extract_python_code
+            response = re.sub(r'```python?\s*\n?', '', response)
+            response = re.sub(r'```\s*\n?', '', response)
+            # Remove any leading/trailing whitespace
+            response = response.strip()
+            
             print(f"Comparison result: \n\n {response} \n\n")
             #exit()
-            exec(response, mismatch_ns)  # Attempt execution
+            # Use a context manager to handle stdout/stderr during exec to avoid broken pipe errors
+            import contextlib
+            import io
+            stdout_capture = io.StringIO()
+            stderr_capture = io.StringIO()
+            with contextlib.redirect_stdout(stdout_capture), contextlib.redirect_stderr(stderr_capture):
+                exec(response, mismatch_ns)  # Attempt execution
             
             goal_reached = mismatch_ns.get('goal_reached', None)
             reason = mismatch_ns.get('reason', None)

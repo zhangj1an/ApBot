@@ -378,7 +378,8 @@ def verify_feature_syntax(feature_list,  list_of_actions_string,  check_differen
 def define_feature_list(gpt_model_type,proposed_actions_filepath, proposed_variables_filepath, user_manual_filepath, define_feature_list_task_prompt_filepath, feature_list_filepath, feature_sample_code_filepath, verify_feature_list_prompt, verify_feature_list_meta_actions_prompt, command_string, check_different_features_start_with_duplicate_action = True, verbose=False, use_history= True):
     
     if use_history and os.path.exists(feature_list_filepath):
-        print(f"Feature list already exists at {feature_list_filepath}")
+        if verbose:
+            print(f"Feature list already exists at {feature_list_filepath}")
         return 
     prompt = ""
     

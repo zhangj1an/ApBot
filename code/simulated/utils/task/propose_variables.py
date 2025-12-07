@@ -101,10 +101,11 @@ def check_variable_format(input_string):
         return False  # Invalid
     return True  # Valid
 
-def define_variables(gpt_model_type,proposed_actions_filepath, user_manual_filepath, observed_labels_filepath, define_variable_task_prompt_filepath, code_template_filepath, variable_list_filepath, command_string, use_history = True):
+def define_variables(gpt_model_type,proposed_actions_filepath, user_manual_filepath, observed_labels_filepath, define_variable_task_prompt_filepath, code_template_filepath, variable_list_filepath, command_string, use_history = True, verbose = False):
     
     if use_history and os.path.exists(variable_list_filepath):
-        print("variable list files available")
+        if verbose:
+            print("variable list files available")
         return 
     
     print("defining variables...")

@@ -1,0 +1,181 @@
+{
+    "command_id": 3,
+    "command_string": "Turn on the dehumidifier and set it to DRY Mode.",
+    "ground_truth_goal_state": {
+        "variable_operating_mode": "DRY",
+        "variable_power_on_off": "on"
+    },
+    "executed_goal_state": {
+        "variable_cool_mode_temperature": 0,
+        "variable_fan_speed": "HIGH",
+        "variable_operating_mode": "DRY",
+        "variable_power_on_off": "on",
+        "variable_timer": 0
+    },
+    "execution_history": [
+        {
+            "step_index": 0,
+            "plan_type": "initial",
+            "plan": [
+                "set_operating_mode",
+                "power_on_off"
+            ],
+            "plan_status": "loaded"
+        },
+        {
+            "step_index": 1,
+            "proposed_action": [
+                "press_mode_button",
+                1
+            ],
+            "grounded_action": "press_mode_button",
+            "current_observation": "power is off"
+        },
+        {
+            "step_index": 1,
+            "plan_type": "feature_planning",
+            "feature": "set_operating_mode",
+            "variable": "variable_mode",
+            "plan": null,
+            "plan_status": "failed",
+            "mismatch": "The feedback only mentions the variable 'variable_power', which refers to the power state, and does not provide any information about the goal variable 'variable_mode'. Therefore, the feedback is unrelated to the goal variable."
+        },
+        {
+            "step_index": 1,
+            "plan_type": "replanning",
+            "replan_status": "success",
+            "old_plan": [
+                "set_operating_mode",
+                "power_on_off"
+            ],
+            "new_plan": [
+                "power_on_off",
+                "set_operating_mode"
+            ],
+            "updated_feature_sequence": [
+                "power_on_off",
+                "set_operating_mode"
+            ],
+            "replan_reason": "feedback_unrelated_to_goal_variable",
+            "replan_from_current_state": true
+        },
+        {
+            "step_index": 2,
+            "proposed_action": [
+                "press_on_off_button",
+                1
+            ],
+            "grounded_action": "press_on_off_button",
+            "current_observation": {
+                "feature": [
+                    "turn_on_off",
+                    1
+                ],
+                "variable_power_on_off": "on"
+            }
+        },
+        {
+            "step_index": 2,
+            "plan_type": "feature_planning",
+            "feature": "power_on_off",
+            "variable": "variable_power_on_off",
+            "plan": null,
+            "plan_status": "failed"
+        },
+        {
+            "step_index": 3,
+            "proposed_action": [
+                "press_mode_button",
+                1
+            ],
+            "grounded_action": "press_mode_button",
+            "current_observation": {
+                "feature": [
+                    "adjust_cool_mode_temperature",
+                    1
+                ],
+                "variable_operating_mode": "FAN",
+                "variable_cool_mode_temperature": 0
+            }
+        },
+        {
+            "step_index": 3,
+            "plan_type": "feature_planning",
+            "feature": "set_operating_mode",
+            "variable": "variable_mode",
+            "plan": null,
+            "plan_status": "failed",
+            "mismatch": "The feedback mentions the variable 'variable_operating_mode', which matches the goal variable 'variable_mode' as they refer to the same concept (operating mode). However, the feedback value 'fan' does not match the goal value 'DRY'."
+        },
+        {
+            "step_index": 4,
+            "proposed_action": [
+                "press_on_off_button",
+                1
+            ],
+            "grounded_action": "press_on_off_button",
+            "current_observation": {
+                "feature": [
+                    "turn_on_off",
+                    1
+                ],
+                "variable_power_on_off": "on"
+            }
+        },
+        {
+            "step_index": 4,
+            "plan_type": "feature_planning",
+            "feature": "power_on_off",
+            "variable": "variable_power_on_off",
+            "plan": null,
+            "plan_status": "failed"
+        },
+        {
+            "step_index": 5,
+            "proposed_action": [
+                "press_mode_button",
+                1
+            ],
+            "grounded_action": "press_mode_button",
+            "current_observation": {
+                "feature": [
+                    "adjust_cool_mode_temperature",
+                    1
+                ],
+                "variable_operating_mode": "FAN",
+                "variable_cool_mode_temperature": 0
+            }
+        },
+        {
+            "step_index": 5,
+            "plan_type": "feature_planning",
+            "feature": "set_operating_mode",
+            "variable": "variable_mode",
+            "plan": [
+                [
+                    "press_mode_button",
+                    1
+                ]
+            ],
+            "plan_status": "found"
+        },
+        {
+            "step_index": 6,
+            "proposed_action": [
+                "press_mode_button",
+                1
+            ],
+            "grounded_action": "press_mode_button",
+            "current_observation": {
+                "feature": [
+                    "adjust_cool_mode_temperature",
+                    1
+                ],
+                "variable_operating_mode": "DRY",
+                "variable_cool_mode_temperature": 0
+            }
+        }
+    ],
+    "score": 1,
+    "score_comments": "everything is correct"
+}

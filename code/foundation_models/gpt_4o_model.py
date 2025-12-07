@@ -15,8 +15,9 @@ from openai import OpenAI
 
 # from utils.image_utils import convert_pil_image_to_base64
 
-# OpenAI API Key
-os.environ["OPENAI_API_KEY"] = ""
+# OpenAI API Key - only set if not already set
+if "OPENAI_API_KEY" not in os.environ or not os.environ["OPENAI_API_KEY"]:
+    os.environ["OPENAI_API_KEY"] = ""
 
 def convert_pil_image_to_base64(image: Image) -> str:
     buffered = BytesIO()

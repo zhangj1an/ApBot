@@ -1,0 +1,85 @@
+Suppose you have an appliance with the following user manual, which describes the feature of an appliance. 
+
+xxxxx
+
+These features have been modelled into a python object as follows. 
+
+yyyyy
+
+Suppose now I have a user instruction as follows. 
+
+zzzzz 
+
+$$$###########
+#   format
+##############
+
+Based on the user command and the user manual, identify which variables need to be set to target values to achieve this goal. Then write the Python code that sets the value of each variable. The variable name should be exactly the same as listed in the given code. Do not substitute or indirectly map variable names, even if alternate mappings exist. Do not modify or use derived names for variables. The variable value must be within the variable range. If the variable value, range, or step differs from the default setting, you should adjust them using the appropriate methods (e.g., set_value_range, set_step_value, or set_current_value). Please set it to a value that can be achieved by the actions given. 
+
+If the variable is regarding time, and you are using ContinuousVariable to represent it, it is compulsory to write a Python comment beside to indicate whether the number represents seconds, minutes or hour. 
+
+Below gives an easy example. 
+
+suppose you have three variables:
+
+variable_microwave_cooking_power = DiscreteVariable(value_range=["P0", "P50", "P100"], current_value="P0")
+variable_microwave_cooking_time = TimeVariable(value_ranges_steps = [("00:00:00", "00:99:99", 30)], current_value = "00:00:00")
+variable_preset_time = ContinuousVariable(value_ranges_steps=[0, 24, 1], current_value = 0) # The number represents an hour 
+
+suppose the given feature list is as follows:
+
+feature_list["cook"] = [
+    {"step": 1, "action": ["turn_power_dial_clockwise", turn_power_dial_anticlockwise"], "variable": "variable_microwave_cooking_power"},
+    {"step": 2, "action": ["turn_time_dial_clockwise", turn_time_dial_anticlockwise"], "variable": "variable_microwave_cooking_time"}
+]
+
+feature_list["preset"] = {
+    {"step": 1, "action": ["press_preset_button",], "variable": "variable_preset_time"},
+}
+
+Then your output can be:
+```
+goal_state = ExtendedSimulator()
+# variable_microwave_cooking_power
+goal_state.variable_microwave_cooking_power.set_current_value("P50")
+# variable_microwave_cooking_time
+goal_state.variable_microwave_cooking_time.set_current_value("00:00:30")
+# variable_preset_time 
+goal_state.variable_preset_time.set_current_value(3) # each number represents an hour.
+```
+
+##############################
+dynamically assigned variables
+##############################
+
+If in the reset() function, the variable name is initiated with None, this means the variable is assigned dynamically during appliance execution. You need to assign this variable with a existing Variable given in the existing code and set its properties (i.e.  set_value_range, set_step_value, or set_current_value). 
+
+For example, a microwave has a set of menus: potato and popcorn, each menu has its own settings. 
+
+variable_menu_name = DiscreteVariable(value_range=["potato", "popcorn"], current_value="potato") 
+variable_menu_potato = DiscreteVariable(value_range=["1", "2", "3"], current_value="1")
+variable_menu_popcorn = DiscreteVariable(value_range=["100g", "200g", "300g"], current_value="100g")
+variable_menu_dict = {
+    "potato": variable_menu_potato,
+    "popcorn": variable_menu_popcorn
+}
+variable_menu_details = None 
+
+Suppose the given feature list is as follows:
+feature_list["menu"] = [
+    {"step": 1, "action": ["press_menu_button"], "variable": "variable_menu_name"},
+    {"step": 2, "action": ["press_up_arrow_button", "press_down_arrow_button"], "variable": "variable_menu_details"}
+]
+
+Then you can tell that different menu names has differnt menu details. So your goal state can be: 
+
+```
+goal_state = ExtendedSimulator()
+# variable_menu_name
+goal_state.variable_menu_name.set_current_value("popcorn")
+# variable_menu_details
+goal_state.variable_menu_details = variable_menu_popcorn
+goal_state.variable_menu_details.set_current_value("100g")
+```
+
+Please only generate python code without any other text that does not comform to python syntax, as I will directly execute these code. All the listed Python code are included in the library and can be directly used, so do not include any import statements of these contents.
